@@ -1,0 +1,84 @@
+body { font-family: Arial, sans-serif; margin: 20px; }
+button { padding: 10px 15px; margin: 10px 0; font-size: 16px; cursor: pointer; }
+table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+th, td { border: 1px solid #aaa; padding: 8px; text-align: left; }
+.thumb { width: 60px; height: 40px; object-fit: cover; }
+tr:nth-child(even) { background: #f2f2f2; }
+tr:hover { background: #e0eaff; }
+.pagination { margin: 10px 0; text-align: right; }
+.pagination button { margin: 0 2px; padding: 5px 10px; font-size: 14px; }
+@media (max-width: 700px) {
+  .modal-content { width: 98vw; padding: 10px; }
+  table, th, td { font-size: 13px; }
+  .search-bar { width: 98vw; }
+}
+
+/* Modal styles */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 10;
+  left: 0; top: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+}
+.modal-content {
+  background: #fff;
+  margin: 5% auto;
+  padding: 20px 30px;
+  border-radius: 5px;
+  width: 600px;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+.modal-header {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+label {
+  display: block;
+  margin: 10px 0 5px;
+}
+input[type=text], input[type=number], select, textarea {
+  width: 100%;
+  padding: 7px;
+  box-sizing: border-box;
+}
+textarea {
+  height: 60px;
+}
+.modal-footer {
+  margin-top: 15px;
+  text-align: right;
+}
+
+/* Theme styles */
+body.light { background: #f7f7f7; color: #222; }
+body.dark { background: #181818; color: #eee; }
+.theme-toggle { float: right; margin-top: 10px; }
+.toast {
+  position: fixed; bottom: 30px; right: 30px;
+  background: #333; color: #fff; padding: 12px 24px;
+  border-radius: 4px; opacity: 0.95; z-index: 100;
+  font-size: 16px; display: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.search-bar {
+  margin: 10px 0 0 0;
+  width: 300px;
+  padding: 7px;
+  font-size: 16px;
+}
+.img-preview {
+  margin: 5px 0;
+  max-width: 120px;
+  max-height: 80px;
+  display: block;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  object-fit: cover;
+}
+/* Confirmation modal */
+#confirmModal { display:none; position:fixed; z-index:20; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.4);}
+#confirmBox { background:#fff; margin:15% auto; padding:30px 20px; border-radius:6px; width:320px; text-align:center; }
+#confirmBox button { margin: 10px 8px 0 8px;}

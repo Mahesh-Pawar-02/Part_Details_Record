@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Part Details Manager with Modal Form & PDF</title>
+<link rel="stylesheet" href="style.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body class="light">
+<h2>Part Details Manager</h2>
+<input type="text" id="searchInput" class="search-bar" placeholder="Search by Customer, Part Name, or No.">
+<button id="openFormBtn">Add Part</button>
+<div id="toast" class="toast"></div>
+
+<div id="formModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">Add / Edit Part Details</div>
+    <form id="partForm">
+      <input type="hidden" id="idx">
+
+      <label>Customer Name:
+        <input type="text" id="customer" required />
+      </label>
+
+      <label>Part Name:
+        <input type="text" id="partName" required />
+      </label>
+
+      <label>Part No.:
+        <input type="text" id="partNo" required />
+      </label>
+
+      <label>Material:
+        <input type="text" id="material" />
+      </label>
+
+      <label>Weight (Kg):
+        <input type="text" id="weight" />
+      </label>
+
+      <fieldset>
+        <legend>Process Details</legend>
+        <label>Process:
+          <input type="text" id="process" />
+        </label>
+        <label>Loading:
+          <input type="text" id="loading" />
+        </label>
+        <label>Pasting:
+          <select id="pasting">
+            <option value="">Select</option>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+          </select>
+        </label>
+        <label>Punching:
+          <select id="punching">
+            <option value="">Select</option>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+          </select>
+        </label>
+        <label>Pattern No.:
+          <input type="number" id="patternNo" />
+        </label>
+        <label>Furnace Capacity (Kg):
+          <input type="number" id="furnaceCapacity" value="600"/>
+        </label>
+        <label>Batch Quantity (Nos):
+          <input type="number" id="batchQty" />
+        </label>
+        <label>Total Part Weight (Kg):
+          <input type="number" id="totalPartWeight" />
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Inspection</legend>
+        <label>Case Depth:
+          <input type="text" id="caseDepth" placeholder="e.g., 0.20-0.40 mm @550 HV1" />
+        </label>
+        <label>Surface Hardness:
+          <input type="text" id="surfaceHardness" placeholder="e.g., 89.5-91 HR15N" />
+        </label>
+        <label>Core Hardness:
+          <input type="text" id="coreHardness" placeholder="e.g., 335-415 HV1" />
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Microstructure:</legend>
+        <label>Case:
+          <input type="text" id="microstructure" placeholder="Fine tempered martensite" value="Fine tempered martensite"/>
+        </label>
+        <label>Core:
+          <input type="text" id="core" placeholder="Low carbon tempered martensite" value="Low carbon tempered martensite" />
+        </label>
+      </fieldset>
+
+      <label>Part Photo:
+        <input type="file" id="partPhoto" accept="image/*" />
+        <img id="partPhotoPreview" class="img-preview" style="display:none;" />
+      </label>
+      <label>Charge Photo:
+        <input type="file" id="chargePhoto" accept="image/*" />
+        <img id="chargePhotoPreview" class="img-preview" style="display:none;" />
+      </label>
+
+      <div class="modal-footer">
+        <button type="submit">Save</button>
+        <button type="button" id="cancelBtn">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div style="margin-bottom:10px;">
+  <button onclick="exportAllPDF()">Export PDF</button>
+  <button onclick="showConfirm('clear')">Clear All Data</button>
+</div>
+
+<table id="partsTable">
+  <thead>
+    <tr>
+      <th>Customer</th>
+      <th>Part Name</th>
+      <th>Part No.</th>
+      <th>Weight</th>
+      <th>Part Photo</th>
+      <th>Charge Photo</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+<div class="pagination" id="pagination"></div>
+
+<div id="confirmModal">
+  <div id="confirmBox">
+    <div id="confirmMsg"></div>
+    <button id="confirmYes">Yes</button>
+    <button id="confirmNo">No</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
